@@ -85,9 +85,13 @@ public class SelPlayGroundTest1 {
 
                 try {
                         // Navigate to ToDo App
-                        driver.get("https://lambdatest.github.io/sample-todo-app/");
+                        driver.get("https://www.testmuai.com/selenium-playground/todo-app/");
                         System.out.println("Navigated to ToDo App");
 
+                        new WebDriverWait(driver, Duration.ofSeconds(15)).until(d -> (Boolean) ((JavascriptExecutor) d)
+                                        .executeScript("const b = document.getElementById('addbutton');"
+                                                        + "return document.readyState === 'complete' && !!b"
+                                                        + " && Object.keys(b).some(k => k.startsWith('__reactProps'));"));
                         // Select first item
                         driver.findElement(By.name("li1")).click();
                         System.out.println("Selected first item");
@@ -113,9 +117,10 @@ public class SelPlayGroundTest1 {
                         System.out.println("ToDo App test completed successfully");
 
                         status = "passed";
-                } catch (Exception e) {
+                } catch (Exception | AssertionError e) {
                         status = "failed";
                         System.out.println("Test failed: " + e.getMessage());
+                        throw e;
                 }
         }
 

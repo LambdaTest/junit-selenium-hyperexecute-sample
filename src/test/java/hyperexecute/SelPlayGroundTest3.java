@@ -87,7 +87,7 @@ public class SelPlayGroundTest3 {
             System.out.println("Navigated to Bing");
 
             // Search for LambdaTest
-            WebElement searchBox = driver.findElement(By.xpath("//textarea[@id='sb_form_q']"));
+            WebElement searchBox = driver.findElement(By.id("sb_form_q"));
             searchBox.sendKeys("LambdaTest");
             Thread.sleep(2000);
             searchBox.sendKeys(Keys.ENTER);
